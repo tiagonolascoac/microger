@@ -8,6 +8,7 @@ import OverviewPage from './pages/OverviewPage';
 import FinancePage from './modules/finance/FinancePage';
 import CategoriesPage from './modules/finance/CategoriesPage';
 import AcademyPage from './modules/academy/AcademyPage';
+import RegistrationsPage from './modules/registrations/RegistrationsPage';
 import SettingsPage from './pages/SettingsPage';
 import Loading from './components/Loading';
 
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="finance" element={<RequireModule moduleId="finance"><FinancePage/></RequireModule>}/>
         <Route path="finance/categories" element={<RequireModule moduleId="finance"><CategoriesPage/></RequireModule>}/>
         <Route path="academy" element={<RequireModule moduleId="academy"><AcademyPage/></RequireModule>}/>
+        <Route path="registrations" element={<RequireModule moduleId="registrations"><RegistrationsPage/></RequireModule>}/>
         <Route path="settings" element={<SettingsPage/>}/>
       </Route>
     </Route>

@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
 import { collection, onSnapshot, query, where } from 'firebase/firestore';
-import { Building2, ChevronRight, Dumbbell, LogOut, Plus, Wallet, Boxes, ArrowRight } from 'lucide-react';
+import { Building2, ChevronRight, Dumbbell, LogOut, Plus, Wallet, Boxes, ArrowRight, ContactRound } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthProvider';
 import { db } from '../firebase/client';
 import { createOrganization, createWorkspace } from '../lib/data';
 import { TEMPLATES } from '../config/templates';
+
+const TEMPLATE_ICONS = { academy: Dumbbell, financial: Wallet, registrations: ContactRound };
+const templateIcon = (id) => { const Icon = TEMPLATE_ICONS[id] || Boxes; return <Icon/>; };
+
 
 export default function HomePage() {
   const { user, logout } = useAuth();
@@ -78,7 +82,7 @@ export default function HomePage() {
             {orgId && <>
               <div className="section-head spaced"><h2>Espaços desta organização</h2><span className="muted tiny">{spaces.length} espaço(s)</span></div>
               {spaces.length > 0 ? <div className="spaces-grid">{spaces.map(space => <Link className="space-card card" to={`/org/${orgId}/spaces/${space.id}`} key={space.id}>
-                <div className={`space-icon ${space.templateId === 'financial' ? 'blue' : ''}`}>{space.templateId === 'academy' ? <Dumbbell/> : <Wallet/>}</div>
+                <div className={`space-icon ${space.templateId === 'financial' ? 'blue' : space.templateId === 'registrations' ? 'purple' : ''}`}>{templateIcon(space.templateId)}</div>
                 <strong>{space.name}</strong><p className="muted tiny">{TEMPLATES[space.templateId]?.label || space.templateId}</p>
                 <span className="space-open">Abrir espaço <ArrowRight size={15}/></span>
               </Link>)}</div> : <div className="empty-state">Ainda não há espaços nesta organização. Crie o primeiro abaixo.</div>}
@@ -87,7 +91,7 @@ export default function HomePage() {
                 <p className="muted">Escolha o modelo. Você poderá adicionar sua logo e mudar as cores depois.</p>
                 <div className="template-grid">
                   {Object.values(TEMPLATES).map(template => <button key={template.id} className={`template-choice ${templateId === template.id ? 'selected' : ''}`} type="button" onClick={() => setTemplateId(template.id)}>
-                    <div className="template-icon">{template.id === 'academy' ? <Dumbbell/> : <Wallet/>}</div>
+                    <div className="template-icon">{templateIcon(template.id)}</div>
                     <strong>{template.label}</strong><span>{template.description}</span>
                   </button>)}
                 </div>

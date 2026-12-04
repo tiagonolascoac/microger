@@ -19,3 +19,45 @@
 .finance-tools{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}.finance-tools .month-filter{display:flex;flex-direction:column;gap:6px}.finance-tools .button{min-height:43px}.inline-link{color:var(--brand);text-decoration:underline;font-weight:700}.category-page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}.category-page-head .button{flex:none}.category-layout{display:grid;grid-template-columns:minmax(275px,340px) minmax(0,1fr);align-items:start;gap:22px}.category-create{padding:24px}.category-create h2{display:flex;gap:8px;align-items:center;margin-bottom:9px}.category-create>p{margin-bottom:22px}.category-create form{display:grid;gap:18px}.category-hint{display:flex;align-items:flex-start;gap:9px;color:#71838a;border-top:1px solid #ecf1ee;font-size:.78rem;line-height:1.6;padding-top:20px;margin-top:22px}.category-hint svg{flex:none;color:var(--brand)}.category-main{display:flex;flex-direction:column;gap:16px;min-width:0}.category-list-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}.category-list-toolbar h2{margin-bottom:4px}.category-list-toolbar p{margin-bottom:0}.category-checkbox{display:flex;align-items:center;flex-direction:row;gap:8px;font-size:.8rem;color:#596b72;font-weight:600;white-space:nowrap;cursor:pointer}.category-checkbox input{accent-color:var(--brand);width:17px;height:17px}.category-group{overflow:hidden}.category-group-head{padding:18px 22px;background:#f8faf9;display:flex;align-items:center;gap:11px;border-bottom:1px solid #eef1ef}.category-group-head h3{margin:0;font-size:.95rem}.category-group-head .muted{display:block;margin-top:3px}.category-type-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;font-size:1.25rem;font-weight:700;flex:none}.category-type-icon.income{background:#eaf8f0;color:#2b9c6c}.category-type-icon.expense{background:#fff0ed;color:#d67c65}.category-count{margin-left:auto;border-radius:50px;background:#eaf0ee;color:#5a7072;padding:4px 11px;font-size:.77rem;font-weight:800}.category-row{padding:13px 22px;display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:62px;border-bottom:1px solid #edf1ef}.category-row:last-child{border-bottom:0}.category-row.archived{opacity:.72}.category-row-label{display:flex;flex:1;gap:10px;align-items:center;flex-wrap:wrap;min-width:0}.category-row-label strong{font-size:.87rem;overflow-wrap:anywhere}.category-status{background:#f0f2f2;color:#63787a;font-size:.68rem;font-weight:700;border-radius:6px;padding:4px 6px}.category-actions{display:flex;align-items:center;gap:4px;flex:none}.category-edit-form{display:flex;align-items:center;gap:5px;flex:1;min-width:0}.category-edit-form input{min-width:80px;flex:1;min-height:42px;padding:8px 11px;border-radius:8px;border:1px solid #dfe7e5}.category-none{margin:0;padding:24px 22px}.category-loading{padding:28px;color:#71838a}.category-footnote{line-height:1.6;margin:0 0 5px}
 @media(max-width:1050px){.category-layout{grid-template-columns:1fr}.category-create{max-width:100%}.finance-tools{align-items:flex-start}}
 @media(max-width:510px){.category-list-toolbar{align-items:flex-start;flex-direction:column}.category-create{padding:19px}.category-row{padding:12px 14px}.category-group-head{padding:16px}.finance-tools{width:100%;justify-content:space-between}.finance-tools .button{width:100%}.finance-tools .month-filter{width:100%}.finance-tools .month-filter input{width:100%}.category-page-head .button{width:100%}}
+/* v0.3 — Módulo Cadastros */
+.space-icon.purple{background:#f3edfa;color:#7751a6}
+.registration-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.registration-stat{padding:20px;display:flex;flex-direction:column;gap:7px}
+.registration-stat svg{color:var(--brand)}
+.registration-stat.paid svg{color:#2b9c6c}
+.registration-stat.pending svg{color:#d58847}
+.registration-stat span{color:#75888c;font-size:.8rem;font-weight:700}
+.registration-stat strong{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:1.65rem}
+.registration-layout{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);align-items:start;gap:20px}
+.registration-form-card,.registration-list-card{padding:23px;min-width:0}
+.registration-card-heading{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.registration-card-heading h2,.registration-list-head h2{margin:0}
+.registration-heading-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.registration-form-card>p{margin:0 0 23px}
+.registration-form{display:flex;flex-direction:column;gap:17px}
+.registration-form select{border:1px solid #dfe7e5;border-radius:9px;min-height:44px;background:#fff;padding:11px;color:#203238}
+.registration-feedback{margin-bottom:16px}
+.registration-list-head{display:flex;flex-direction:column;gap:16px;margin-bottom:16px}
+.registration-list-head p{margin:4px 0 0}
+.registration-filters{display:flex;gap:10px;flex-wrap:wrap}
+.registration-search{display:flex;align-items:center;gap:7px;flex:1;min-width:190px;background:#fff;border:1px solid #dfe7e5;border-radius:9px;padding:0 11px;color:#859498}
+.registration-search input{width:100%;min-width:0;border:0;outline:0;box-shadow:none!important;min-height:42px;color:#203238}
+.registration-filters>select{border:1px solid #dfe7e5;background:#fff;border-radius:9px;padding:9px;min-width:135px}
+.registration-table-wrap{overflow-x:auto}
+.registration-table{border-collapse:collapse;width:100%;min-width:560px;text-align:left}
+.registration-table th{padding:12px 10px;font-size:.73rem;color:#839499;text-transform:uppercase;letter-spacing:.035em;background:#f8faf9}
+.registration-table td{border-bottom:1px solid #edf1ef;padding:14px 10px;font-size:.85rem;vertical-align:middle}
+.registration-table td strong{overflow-wrap:anywhere}
+.registration-contact{color:#65777d;overflow-wrap:anywhere}
+.registration-contact svg{vertical-align:middle;margin-right:7px}
+.registration-table .actions-cell{text-align:right}
+.registration-actions{display:flex;justify-content:flex-end;gap:2px}
+.payment-status{min-width:88px;border-radius:30px;padding:7px 10px;font-weight:800;border:1px solid transparent;font-size:.76rem}
+.payment-status.is-paid{background:#e8f7ee;border-color:#c9e9d7;color:#24774f}
+.payment-status.is-pending{background:#fff5e9;border-color:#f4e2c8;color:#9f6a2e}
+.payment-status:disabled{opacity:.5;cursor:wait}
+.registration-empty{min-height:210px;display:flex;justify-content:center;align-items:center;gap:10px;flex-direction:column;text-align:center;color:#8b9b9e;padding:18px}
+.registration-empty strong{color:#5d7277}.registration-empty p{margin:0;font-size:.85rem}
+.registration-footnote{margin:16px 0 0;border-top:1px solid #edf1ef;padding-top:14px}
+@media(max-width:1050px){.registration-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.registration-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.registration-stat{padding:13px}.registration-stat strong{font-size:1.35rem}.registration-stat span{font-size:.7rem}.registration-form-card,.registration-list-card{padding:17px}.registration-filters{flex-direction:column}.registration-filters>select{width:100%}}

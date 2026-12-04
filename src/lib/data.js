@@ -4,6 +4,7 @@ import { db, storage } from '../firebase/client';
 import { makeWorkspace } from '../config/templates';
 
 export const workspaceRef = (orgId, spaceId) => doc(db, 'organizations', orgId, 'workspaces', spaceId);
+export const registrationsRef = (orgId, spaceId) => collection(db, 'organizations', orgId, 'workspaces', spaceId, 'registrations');
 export const transactionsRef = (orgId, spaceId) => collection(db, 'organizations', orgId, 'workspaces', spaceId, 'financeTransactions');
 
 export async function createOrganization(ownerId, name) {

@@ -1,18 +1,23 @@
-# Microger — SaaS modular (v0.2)
+# Microger — SaaS modular (v0.3)
 
-Starter de uma plataforma de gestão **multi-organização / multiespaço**. Inclui autenticação por e-mail/senha, criação de organizações, templates Academia e Financeiro, personalização por espaço (nome, cores e logo) e lançamentos financeiros básicos com isolamento no Firestore.
+Starter de uma plataforma de gestão **multi-organização / multiespaço**. Inclui autenticação por e-mail/senha, criação de organizações, templates Academia, Financeiro e Cadastros, personalização por espaço (nome, cores e logo) e lançamentos financeiros básicos com isolamento no Firestore.
 
 ## O que já funciona
 
 - Criar conta e entrar com Firebase Authentication.
 - Criar organizações, cada uma pertencente ao usuário logado.
-- Criar espaços a partir dos templates `academy` e `financial`.
+- Criar espaços a partir dos templates `academy`, `financial` e `registrations`.
+- Usar o novo modelo **Cadastros** para registrar pessoas com nome completo, contato (telefone, WhatsApp ou e-mail) e situação Pago/Pendente.
+- Consultar e filtrar pessoas por nome, contato ou situação; editar, alternar o status e excluir cadastros.
+- Mostrar contadores de total, pagos e pendentes, com atualização em tempo real.
 - Navegação por módulos conforme o template, com visual responsivo.
 - Personalizar nome, cores e logo do espaço.
 - Registrar / excluir entradas e saídas e visualizar totais do mês.
 - Gerenciar categorias de entradas e saídas por espaço: criar, renomear, arquivar e reativar.
 - Inicializar automaticamente as categorias padrão em espaços novos ou já existentes, sem apagar lançamentos antigos.
 - Ler e gravar lançamentos no caminho **do espaço corrente**, nunca em uma coleção financeira global.
+
+O template **Cadastros** é independente do Financeiro: a situação Pago/Pendente é um controle simples e não registra movimentação financeira automaticamente. Os dados de cada espaço ficam em `organizations/{orgId}/workspaces/{spaceId}/registrations`.
 
 O módulo **Academia é apenas uma página preparatória**, ainda sem cadastro de alunos e turmas. O módulo **Financeiro é um MVP básico**, com categorias gerenciáveis mas ainda sem recorrências, contas a receber e relatórios avançados.
 

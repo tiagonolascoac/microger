@@ -18,6 +18,18 @@ service cloud.firestore {
       return exists(spacePath(orgId, spaceId)) &&
         'finance' in get(spacePath(orgId, spaceId)).data.enabledModules;
     }
+    function registrationsEnabled(orgId, spaceId) {
+      return exists(spacePath(orgId, spaceId)) &&
+        'registrations' in get(spacePath(orgId, spaceId)).data.enabledModules;
+    }
+    function validRegistration(data) {
+      return data.keys().hasAll(['fullName', 'contact', 'paid', 'createdBy', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['fullName', 'contact', 'paid', 'createdBy', 'createdAt', 'updatedAt']) &&
+        data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120 &&
+        data.contact is string && data.contact.size() >= 3 && data.contact.size() <= 120 &&
+        data.paid is bool && data.createdBy is string &&
+        data.createdAt is timestamp && data.updatedAt is timestamp;
+    }
     function categoryPath(orgId, spaceId, categoryId) {
       return /databases/$(database)/documents/organizations/$(orgId)/workspaces/$(spaceId)/financeCategories/$(categoryId);
     }
@@ -52,7 +64,8 @@ service cloud.firestore {
         data.name is string && data.name.size() > 0 && data.name.size() <= 80 &&
         (
           (data.templateId == 'academy' && data.enabledModules == ['academy', 'finance']) ||
-          (data.templateId == 'financial' && data.enabledModules == ['finance'])
+          (data.templateId == 'financial' && data.enabledModules == ['finance']) ||
+          (data.templateId == 'registrations' && data.enabledModules == ['registrations'])
         ) &&
         data.theme is map &&
         data.theme.keys().hasAll(['primary', 'accent']) &&
@@ -121,6 +134,21 @@ service cloud.firestore {
           ]) &&
           request.resource.data.updatedAt == request.time;
         allow delete: if false;
+
+        match /registrations/{registrationId} {
+          allow read: if orgOwner(orgId) && registrationsEnabled(orgId, spaceId);
+          allow create: if orgOwner(orgId) && registrationsEnabled(orgId, spaceId) &&
+            validRegistration(request.resource.data) &&
+            request.resource.data.createdBy == request.auth.uid &&
+            request.resource.data.createdAt == request.time &&
+            request.resource.data.updatedAt == request.time;
+          allow update: if orgOwner(orgId) && registrationsEnabled(orgId, spaceId) &&
+            validRegistration(request.resource.data) &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+              'fullName', 'contact', 'paid', 'updatedAt'
+            ]) && request.resource.data.updatedAt == request.time;
+          allow delete: if orgOwner(orgId) && registrationsEnabled(orgId, spaceId);
+        }
 
         match /financeCategoryConfig/{configId} {
           allow read: if orgOwner(orgId) && financeEnabled(orgId, spaceId);

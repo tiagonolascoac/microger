@@ -1,6 +1,7 @@
 export const MODULES = Object.freeze({
   finance: { id: 'finance', label: 'Financeiro', route: 'finance' },
   academy: { id: 'academy', label: 'Academia', route: 'academy' },
+  registrations: { id: 'registrations', label: 'Cadastros', route: 'registrations' },
 });
 
 export const TEMPLATES = Object.freeze({
@@ -10,6 +11,13 @@ export const TEMPLATES = Object.freeze({
     description: 'Alunos, turmas, planos e controle financeiro.',
     enabledModules: ['academy', 'finance'],
     defaultTheme: { primary: '#155E52', accent: '#E9F5EF' },
+  },
+  registrations: {
+    id: 'registrations',
+    label: 'Cadastros',
+    description: 'Pessoas, contatos e controle simples de pagamentos.',
+    enabledModules: ['registrations'],
+    defaultTheme: { primary: '#7751A6', accent: '#F3EDFA' },
   },
   financial: {
     id: 'financial',
