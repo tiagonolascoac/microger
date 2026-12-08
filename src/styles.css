@@ -21,10 +21,11 @@
 @media(max-width:510px){.category-list-toolbar{align-items:flex-start;flex-direction:column}.category-create{padding:19px}.category-row{padding:12px 14px}.category-group-head{padding:16px}.finance-tools{width:100%;justify-content:space-between}.finance-tools .button{width:100%}.finance-tools .month-filter{width:100%}.finance-tools .month-filter input{width:100%}.category-page-head .button{width:100%}}
 /* v0.3 — Módulo Cadastros */
 .space-icon.purple{background:#f3edfa;color:#7751a6}
-.registration-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.registration-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
 .registration-stat{padding:20px;display:flex;flex-direction:column;gap:7px}
 .registration-stat svg{color:var(--brand)}
 .registration-stat.paid svg{color:#2b9c6c}
+.registration-stat.partial svg{color:#8a63b9}
 .registration-stat.pending svg{color:#d58847}
 .registration-stat span{color:#75888c;font-size:.8rem;font-weight:700}
 .registration-stat strong{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:1.65rem}
@@ -52,12 +53,30 @@
 .registration-contact svg{vertical-align:middle;margin-right:7px}
 .registration-table .actions-cell{text-align:right}
 .registration-actions{display:flex;justify-content:flex-end;gap:2px}
-.payment-status{min-width:88px;border-radius:30px;padding:7px 10px;font-weight:800;border:1px solid transparent;font-size:.76rem}
+.payment-status{display:inline-block;min-width:100px;border-radius:30px;padding:7px 10px;font-weight:800;border:1px solid transparent;font-size:.76rem;line-height:1.2}select.payment-status{cursor:pointer;max-width:120px}
 .payment-status.is-paid{background:#e8f7ee;border-color:#c9e9d7;color:#24774f}
+.payment-status.is-partial{background:#f3ecfc;border-color:#e0d0f5;color:#7450a2}
 .payment-status.is-pending{background:#fff5e9;border-color:#f4e2c8;color:#9f6a2e}
 .payment-status:disabled{opacity:.5;cursor:wait}
 .registration-empty{min-height:210px;display:flex;justify-content:center;align-items:center;gap:10px;flex-direction:column;text-align:center;color:#8b9b9e;padding:18px}
 .registration-empty strong{color:#5d7277}.registration-empty p{margin:0;font-size:.85rem}
 .registration-footnote{margin:16px 0 0;border-top:1px solid #edf1ef;padding-top:14px}
 @media(max-width:1050px){.registration-layout{grid-template-columns:1fr}}
-@media(max-width:600px){.registration-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.registration-stat{padding:13px}.registration-stat strong{font-size:1.35rem}.registration-stat span{font-size:.7rem}.registration-form-card,.registration-list-card{padding:17px}.registration-filters{flex-direction:column}.registration-filters>select{width:100%}}
+@media(max-width:600px){.registration-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.registration-stat{padding:13px}.registration-stat strong{font-size:1.35rem}.registration-stat span{font-size:.7rem}.registration-form-card,.registration-list-card{padding:17px}.registration-filters{flex-direction:column}.registration-filters>select{width:100%}}
+/* v0.4 — Equipe, convites e permissões por espaço */
+.team-header-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.team-page{max-width:1160px;margin:0 auto;padding:36px 23px 90px}
+.team-top{display:flex;gap:25px;align-items:flex-start;margin-bottom:30px}
+.team-top>.button{flex:none}.team-top .eyebrow{margin-bottom:8px}.team-top h1{margin-bottom:7px}.team-top p{margin:0}
+.team-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.team-stats>.card{padding:20px;display:flex;flex-direction:column;gap:8px}.team-stats svg{color:var(--brand);width:22px}.team-stats span{font-size:.82rem;color:var(--muted)}.team-stats strong{font-size:1.6rem}
+.team-notice{margin-bottom:17px}.team-columns{display:grid;grid-template-columns:minmax(280px,370px) minmax(0,1fr);align-items:start;gap:19px}.team-panel{padding:25px;min-width:0}.team-panel h2{display:flex;align-items:center;gap:9px;margin-bottom:10px}.team-panel h2 svg{color:var(--brand)}.team-panel>p{margin-bottom:22px}
+.team-form{display:flex;flex-direction:column;gap:16px}.team-form select,.team-member select{min-height:44px;border:1px solid #dfe7e5;border-radius:9px;padding:10px;background:white;width:100%}.team-role-description{margin:-8px 0 2px}.team-space-field{border:1px solid #e0e9e5;border-radius:10px;padding:12px 15px;display:flex;flex-direction:column;gap:9px}.team-space-field legend{padding:0 5px;font-weight:800;font-size:.84rem}
+.team-space-choice{display:flex;flex-direction:row;align-items:center;gap:9px;font-size:.85rem;font-weight:600;color:#526871}.team-space-choice input{width:17px;height:17px;accent-color:var(--brand);flex:none}
+.team-info{margin:0;padding:12px;background:#eef6f2;color:#256453;border-radius:8px;font-size:.83rem}
+.team-member{border-top:1px solid #edf1ef;padding:18px 0;display:flex;align-items:flex-start;flex-direction:column;gap:12px}.team-member:first-of-type{border-top:0}.team-member>strong,.team-member-head strong{font-size:.89rem;overflow-wrap:anywhere}.team-member-head{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}.team-muted{opacity:.66}
+.team-pill{padding:5px 10px;font-size:.72rem;border-radius:20px;background:#e8f4ef;color:#246c55;font-weight:800}.team-pill-off{background:#f4eeee;color:#99727a}.team-small-label{width:100%;font-size:.77rem;gap:5px}.team-inline-spaces{display:flex;flex-wrap:wrap;gap:12px}.team-toggle{min-height:36px;padding:8px 11px;font-size:.78rem}
+.team-invites{margin-top:20px}.team-invite{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;padding:17px 0;border-top:1px solid #edf1ef}.team-invite>div:first-child{min-width:0;flex:1}.team-invite strong{font-size:.87rem;overflow-wrap:anywhere}.team-invite p{margin:5px 0}.team-invite-link{width:100%;border:1px solid #dfe7e5;border-radius:7px;background:#f9fbfa;padding:9px;font-size:.72rem;margin-top:7px;color:#586971}.team-invite-actions{display:flex;align-items:center}
+.invite-screen{background:#f7faf8}.invite-card{max-width:470px;width:100%;padding:35px;display:flex;flex-direction:column;align-items:stretch;gap:15px;text-align:center}.invite-card>svg{color:var(--brand);align-self:center}.invite-card .eyebrow{justify-content:center;margin-bottom:0}.invite-card h1{margin:0}.invite-card p{color:#61777d;margin:0}.invite-home-link{display:block;text-align:center;font-size:.82rem;color:var(--brand);margin-top:8px;font-weight:700}
+@media(max-width:900px){.team-columns{grid-template-columns:1fr}.team-page{padding:28px 18px 70px}}
+@media(max-width:600px){.team-top{flex-direction:column;gap:20px}.team-top>.button{align-self:flex-start}.team-stats{gap:8px}.team-stats>.card{padding:12px}.team-stats span{font-size:.7rem}.team-stats strong{font-size:1.3rem}.team-panel{padding:18px}.team-header-actions{gap:7px}.team-header-actions .button{padding:9px 11px;font-size:.78rem}.invite-card{padding:24px}}
